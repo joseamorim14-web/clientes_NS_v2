@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle de Desconto 15% — OMNI</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="tag">15%</div>
+    <div>
+      <h1>Controle de Desconto 15%</h1>
+      <p>Consulte o código do cliente e registre o uso do desconto</p>
+    </div>
+  </header>
+
+  <!-- Aviso exibido apenas se o armazenamento local estiver indisponível -->
+  <div id="avisoStore" class="banner" hidden></div>
+
+  <!-- Campo de busca -->
+  <div class="search">
+    <label for="busca">Código do cliente ou nome</label>
+    <div class="search-row">
+      <input id="busca" type="text" placeholder="Ex.: 5076 ou MINERACAO" autocomplete="off" inputmode="search">
+      <button class="btn btn-primary" id="btnConsultar">Consultar</button>
+    </div>
+    <p class="hint">Digite o código exato ou parte do nome. Pressione <b>Enter</b> para consultar.</p>
+  </div>
+
+  <!-- Área de resultado (preenchida via JS) -->
+  <div id="resultado"></div>
+
+  <!-- Rodapé com estatísticas e ações -->
+  <div class="footer">
+    <div class="stats" id="stats"></div>
+    <div class="footer-actions">
+      <button class="linkbtn" id="btnVerUsados">Ver descontos utilizados</button>
+    </div>
+  </div>
+  <div id="painelUsados"></div>
+
+</div>
+
+<!-- Modal de confirmação próprio (substitui o confirm() nativo) -->
+<div id="modal" class="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3 id="modalTitulo"></h3>
+    <p id="modalMsg"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancelar">Cancelar</button>
+      <button class="btn btn-primary" id="modalConfirmar">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- Dados primeiro, depois a lógica -->
+<script src="data/clientes.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

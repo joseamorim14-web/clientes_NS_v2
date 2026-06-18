@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.vscode/
+*.xlsx
+backup_descontos.json
+descontos_utilizados.csv
